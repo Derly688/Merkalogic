@@ -18,7 +18,7 @@ def nueva_factura():
             print("DEBUG: Datos del formulario recibidos:")
             print("DEBUG: Form data completo:", dict(request.form))
             
-            # Validar datos básicos
+           
             numero_factura = request.form.get('numero_factura')
             cliente_id = request.form.get('cliente_id')
             
@@ -26,7 +26,7 @@ def nueva_factura():
                 flash('Número de factura y cliente son obligatorios', 'error')
                 return redirect(url_for('facturas.nueva_factura'))
             
-            # Obtener productos seleccionados (checkboxes)
+            
             productos_seleccionados = request.form.getlist('producto_id')
             print(f"DEBUG: Productos seleccionados: {productos_seleccionados}")
             
@@ -34,7 +34,7 @@ def nueva_factura():
                 flash('Debe seleccionar al menos un producto', 'error')
                 return redirect(url_for('facturas.nueva_factura'))
             
-            # Procesar items de la factura
+            
             items = []
             for producto_id in productos_seleccionados:
                 cantidad_key = f'cantidad_{producto_id}'
@@ -56,7 +56,7 @@ def nueva_factura():
                 flash('Debe especificar cantidades válidas para los productos seleccionados', 'error')
                 return redirect(url_for('facturas.nueva_factura'))
             
-            # Crear datos de la factura
+            
             datos_factura = {
                 'numero_factura': numero_factura,
                 'cliente_id': int(cliente_id),
@@ -65,7 +65,7 @@ def nueva_factura():
             
             print(f"DEBUG: Enviando a crear_factura: {datos_factura}")
             
-            # Crear la factura
+            
             factura = Facturas.crear_factura(datos_factura)
             
             flash(f'Factura #{factura.numero_factura} creada exitosamente', 'success')
@@ -76,7 +76,7 @@ def nueva_factura():
             flash(f'Error al crear factura: {str(e)}', 'error')
             return redirect(url_for('facturas.nueva_factura'))
     
-    # GET: Mostrar formulario
+    
     clientes = Clientes.traer_clientes()
     productos = Productos.traer_productos()
     return render_template('nueva_factura.html', 
@@ -126,7 +126,7 @@ def eliminar_factura(id):
         flash('Error al eliminar factura', 'error')
     return redirect(url_for('facturas.lista_facturas'))
 
-# API endpoints
+
 @facturas_bp.route('/api/facturas', methods=['GET'])
 def api_facturas():
     facturas = Facturas.traer_facturas()

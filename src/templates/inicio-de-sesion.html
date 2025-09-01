@@ -55,7 +55,7 @@
 
         <script>
             document.getElementById("loginForm").addEventListener("submit", function(event) {
-               event.preventDefault(); // Evita el envío automático
+               event.preventDefault(); 
 
             let cedula = document.getElementById("cedula").value.trim();
             let password = document.getElementById("password").value.trim();
@@ -65,7 +65,7 @@
             return;
             }
 
-            // Si todo está bien, redirigir a index.html
+            
             window.location.href = "index.html";
          });
        </script>

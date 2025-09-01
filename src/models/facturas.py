@@ -3,7 +3,7 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 from src.models import session, Base, engine
 
-# Tabla intermedia para los items de la factura
+
 factura_items = Table('factura_items', Base.metadata,
     Column('factura_id', Integer, ForeignKey('facturas.id'), primary_key=True),
     Column('producto_id', Integer, ForeignKey('productos.id'), primary_key=True),
@@ -21,9 +21,9 @@ class Facturas(Base):
     subtotal = Column(Float, default=0.0)
     iva = Column(Float, default=0.0)
     total = Column(Float, default=0.0)
-    estado = Column(String(20), default='Pendiente')  # Pendiente, Pagada, Anulada
+    estado = Column(String(20), default='Pendiente')  
     
-    # Relaciones
+    
     cliente = relationship('Clientes', backref='facturas')
     items = relationship('Productos', secondary=factura_items, 
                         backref='facturas', lazy='dynamic')
@@ -45,9 +45,9 @@ class Facturas(Base):
                 precio_unitario = producto.valor_unitario
                 subtotal_item = cantidad * precio_unitario
                 
-                # Agregar item a la factura
+                
                 self.items.append(producto)
-                # Actualizar cantidades en la tabla intermedia
+                
                 association = session.query(factura_items).filter(
                     factura_items.c.factura_id == self.id,
                     factura_items.c.producto_id == producto.id
@@ -74,13 +74,13 @@ class Facturas(Base):
                         )
                     )
                 
-                # Actualizar stock
+                
                 producto.cantidad_stock -= cantidad
                 
-                # Actualizar totales
+                
                 self.subtotal += subtotal_item
         
-        # Calcular IVA (19%) y total
+        
         self.iva = self.subtotal * 0.19
         self.total = self.subtotal + self.iva
     
@@ -92,7 +92,7 @@ class Facturas(Base):
         )
         
         session.add(factura)
-        session.flush()  # Para obtener el ID
+        session.flush()  
         
         if 'items' in datos_factura:
             factura.agregar_items(datos_factura['items'])
@@ -125,7 +125,7 @@ class Facturas(Base):
     def eliminar_factura(cls, id):
         factura = session.query(Facturas).get(id)
         if factura:
-            # Restaurar stock de productos
+            
             for producto in factura.items:
                 association = session.query(factura_items).filter(
                     factura_items.c.factura_id == factura.id,
